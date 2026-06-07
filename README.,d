@@ -1,0 +1,51 @@
+## Технологии
+
+- Python 3.12
+- Django
+- PostgreSQL
+- Docker / Docker Compose
+- GitHub Actions (CI/CD)
+- Render (staging + production)
+
+## CI/CD схема
+
+Workflow: `.github/workflows/ci-cd.yml`
+
+При `push` в ветки `staging` и `main` выполняется:
+
+1. установка зависимостей;
+2. запуск `pylint`;
+3. запуск Django тестов;
+4. деплой в Render через deploy hook (только при успешном CI).
+
+## Окружения
+
+- `staging` -> сервис `RPP-9`  
+  URL: https://rpp-9.onrender.com/login/
+
+- `main` -> сервис `RPP-9-1`  
+  URL: https://rpp-9-1.onrender.com/login/
+
+## GitHub Secrets
+
+В репозитории настроены секреты:
+
+- `RENDER_STAGING_DEPLOY_HOOK`
+- `RENDER_PRODUCTION_DEPLOY_HOOK`
+
+## Примечания по доступу
+
+Некоторые маршруты (например, `/orders/`, `/order-items/`, `/reviews/`, `/preparation/`) могут возвращать `403 Forbidden` для неавторизованных пользователей/ролей.  
+Это ожидаемое поведение и не является ошибкой деплоя.
+
+## Локальный запуск (Docker)
+
+Проект можно запускать локально через Docker Compose (web + db).
+
+## Результат
+
+Реализован CI/CD для двух окружений:
+
+- автоматические тесты и линтинг;
+- автодеплой `staging` и `main` в отдельные Render-сервисы;
+- оба окружения доступны по URL.
