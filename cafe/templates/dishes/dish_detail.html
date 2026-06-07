@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ object.name }}{% endblock %}
+{% block content %}
+<h1>{{ object.name }}</h1>
+<p><strong>Категория:</strong> {{ object.category }}</p>
+<p><strong>Цена:</strong> {{ object.price }} руб.</p>
+{% if user.is_superuser or user.groups.all.0.name == 'manager' %}
+    <a href="{% url 'dish_update' object.pk %}" class="btn btn-warning">Редактировать</a>
+    <a href="{% url 'dish_delete' object.pk %}" class="btn btn-danger">Удалить</a>
+{% endif %}
+<br><br><a href="{% url 'dish_list' %}" class="btn btn-secondary">Назад</a>
+{% endblock %}

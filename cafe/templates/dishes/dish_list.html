@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Список блюд{% endblock %}
+{% block content %}
+<h1>Список блюд</h1>
+{% if user.is_superuser or user.groups.all.0.name == 'manager' %}
+    <a href="{% url 'dish_create' %}" class="btn btn-success">+ Добавить блюдо</a>
+{% endif %}
+<table>
+    <tr><th>Название</th><th>Категория</th><th>Цена</th><th>Действия</th></tr>
+    {% for dish in object_list %}
+    <tr>
+        <td><a href="{% url 'dish_detail' dish.pk %}">{{ dish.name }}</a></td>
+        <td>{{ dish.category }}</td>
+        <td>{{ dish.price }} руб.</td>
+        <td>
+            {% if user.is_superuser or user.groups.all.0.name == 'manager' %}
+                <a href="{% url 'dish_update' dish.pk %}" class="btn btn-warning">Изменить</a>
+                <a href="{% url 'dish_delete' dish.pk %}" class="btn btn-danger">Удалить</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">Блюд пока нет.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Категории{% endblock %}
+{% block content %}
+<h1>Категории</h1>
+<a href="{% url 'category_create' %}" class="btn btn-success">+ Добавить</a>
+<table>
+    <tr><th>Название</th><th>Действия</th></tr>
+    {% for obj in object_list %}
+    <tr>
+        <td>{{ obj.name }}</td>
+        <td>
+            <a href="{% url 'category_update' obj.pk %}" class="btn btn-warning">Изменить</a>
+            <a href="{% url 'category_delete' obj.pk %}" class="btn btn-danger">Удалить</a>
+        </td>
+    </tr>
+    {% empty %}<tr><td colspan="2">Нет данных.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

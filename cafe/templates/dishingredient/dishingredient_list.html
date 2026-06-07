@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Состав блюд{% endblock %}
+{% block content %}
+<h1>Состав блюд</h1>
+<a href="{% url 'dishingredient_create' %}" class="btn btn-success">+ Добавить</a>
+<table>
+    <tr><th>Блюдо</th><th>Ингредиент</th><th>Кол-во (г)</th><th>Действия</th></tr>
+    {% for obj in object_list %}
+    <tr>
+        <td>{{ obj.dish }}</td>
+        <td>{{ obj.ingredient }}</td>
+        <td>{{ obj.amount_grams }}</td>
+        <td>
+            <a href="{% url 'dishingredient_update' obj.pk %}" class="btn btn-warning">Изменить</a>
+            <a href="{% url 'dishingredient_delete' obj.pk %}" class="btn btn-danger">Удалить</a>
+        </td>
+    </tr>
+    {% empty %}<tr><td colspan="4">Нет данных.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

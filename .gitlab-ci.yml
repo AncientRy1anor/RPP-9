@@ -1,0 +1,63 @@
+stages:
+  - test
+  - deploy_staging
+  - deploy_production
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  DJANGO_SETTINGS_MODULE: "config.settings"
+  SECRET_KEY: "ci-secret-key"
+  DEBUG: "0"
+  ALLOWED_HOSTS: "localhost,127.0.0.1"
+  DATABASE_URL: "sqlite:///db.sqlite3"
+
+cache:
+  paths:
+    - .cache/pip
+
+pylint:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - pip install pylint-django
+    - pylint --load-plugins pylint_django manage.py config cafe
+
+tests:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - python manage.py test -v 2
+
+deploy_staging:
+  stage: deploy_staging
+  image: node:20-alpine
+  needs:
+    - pylint
+    - tests
+  before_script:
+    - apk add --no-cache curl bash git
+    - curl https://cli-assets.heroku.com/install.sh | sh
+    - heroku --version
+  script:
+    - git push https://heroku:$HEROKU_API_KEY@git.heroku.com/$HEROKU_APP_STAGING.git HEAD:main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+
+deploy_production:
+  stage: deploy_production
+  image: node:20-alpine
+  needs:
+    - pylint
+    - tests
+  before_script:
+    - apk add --no-cache curl bash git
+    - curl https://cli-assets.heroku.com/install.sh | sh
+    - heroku --version
+  script:
+    - git push https://heroku:$HEROKU_API_KEY@git.heroku.com/$HEROKU_APP_PRODUCTION.git HEAD:main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'

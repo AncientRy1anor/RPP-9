@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Заказ{% endblock %}
+{% block content %}
+<h1>{% if object %}Редактировать заказ{% else %}Создать заказ{% endif %}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Сохранить</button> <a href="{% url 'cafeorder_list' %}" class="btn btn-secondary">Отмена</a></form>
+{% endblock %}

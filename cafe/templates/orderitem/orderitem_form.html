@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Позиция заказа{% endblock %}
+{% block content %}
+<h1>{% if object %}Редактировать позицию{% else %}Добавить позицию{% endif %}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Сохранить</button> <a href="{% url 'orderitem_list' %}" class="btn btn-secondary">Отмена</a></form>
+{% endblock %}

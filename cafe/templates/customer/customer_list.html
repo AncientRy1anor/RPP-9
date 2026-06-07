@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Клиенты{% endblock %}
+{% block content %}
+<h1>Клиенты</h1>
+<a href="{% url 'customer_create' %}" class="btn btn-success">+ Добавить</a>
+<table>
+    <tr><th>ФИО</th><th>Email</th><th>Действия</th></tr>
+    {% for obj in object_list %}
+    <tr>
+        <td>{{ obj.full_name }}</td>
+        <td>{{ obj.email }}</td>
+        <td>
+            <a href="{% url 'customer_update' obj.pk %}" class="btn btn-warning">Изменить</a>
+            <a href="{% url 'customer_delete' obj.pk %}" class="btn btn-danger">Удалить</a>
+        </td>
+    </tr>
+    {% empty %}<tr><td colspan="3">Нет данных.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Удалить состав{% endblock %}
+{% block content %}
+<h1>Удалить запись "{{ object }}"?</h1>
+<form method="post">{% csrf_token %}<button type="submit" class="btn btn-danger">Удалить</button> <a href="{% url 'dishingredient_list' %}" class="btn btn-secondary">Отмена</a></form>
+{% endblock %}

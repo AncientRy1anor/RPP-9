@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}История приготовления{% endblock %}
+{% block content %}
+<h1>История приготовления</h1>
+<a href="{% url 'preparationlog_create' %}" class="btn btn-success">+ Добавить</a>
+<table>
+    <tr><th>Позиция заказа</th><th>Начало</th><th>Окончание</th><th>Время (мин)</th><th>Действия</th></tr>
+    {% for obj in object_list %}
+    <tr>
+        <td>{{ obj.order_item }}</td>
+        <td>{{ obj.started_at|date:"d.m.Y H:i" }}</td>
+        <td>{{ obj.finished_at|date:"d.m.Y H:i" }}</td>
+        <td>{{ obj.cooking_minutes }}</td>
+        <td>
+            <a href="{% url 'preparationlog_update' obj.pk %}" class="btn btn-warning">Изменить</a>
+            <a href="{% url 'preparationlog_delete' obj.pk %}" class="btn btn-danger">Удалить</a>
+        </td>
+    </tr>
+    {% empty %}<tr><td colspan="5">Нет данных.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

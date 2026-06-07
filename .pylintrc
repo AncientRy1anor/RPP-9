@@ -1,0 +1,20 @@
+[MASTER]
+ignore=.venv,migrations
+
+[MESSAGES CONTROL]
+disable=
+    missing-module-docstring,
+    missing-class-docstring,
+    missing-function-docstring,
+    invalid-name,
+    line-too-long,
+    too-many-ancestors,
+    import-outside-toplevel,
+    no-member,
+    too-few-public-methods,
+    unused-argument,
+    unused-import,
+    mixed-line-endings
+
+[FORMAT]
+max-line-length=120
